@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>관계안전 리포트</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="header-top">
+          <a class="brand" href="#home" aria-label="관계안전 리포트 홈">
+            <span class="brand-mark">R</span>
+            <span>
+              <strong>관계안전 리포트</strong>
+              <small>심사 승인 사례 아카이브</small>
+            </span>
+          </a>
+          <form class="search" id="searchForm">
+            <input id="searchInput" type="search" placeholder="이름, 연락처 일부, 지역, 키워드 검색" />
+            <button type="submit">검색</button>
+          </form>
+          <div class="account">
+            <span id="accountLabel">비회원</span>
+            <button class="ghost" id="loginButton" type="button">회원가입/로그인</button>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="주요 메뉴">
+          <a href="#home" data-route="home">승인 사례</a>
+          <a href="#submit" data-route="submit">제보하기</a>
+          <a href="#community" data-route="community">커뮤니티</a>
+          <a href="#review" data-route="review">운영자 심사</a>
+          <a href="#policy" data-route="policy">정책</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="notice-band">
+          <strong>승인 전 비공개</strong>
+          <span>모든 제보는 운영자 심사 후 공개되며, 신고·이의제기·게시중단 요청을 항상 받을 수 있습니다.</span>
+        </section>
+
+        <section class="dashboard" id="dashboard"></section>
+        <section id="view"></section>
+      </main>
+
+      <footer class="footer">
+        <a href="#policy">이용정책</a>
+        <a href="#policy">개인정보 처리</a>
+        <a href="#policy">게시중단 요청</a>
+        <a href="#policy">이의제기</a>
+        <span>초기 MVP: 결제 비활성화</span>
+      </footer>
+    </div>
+
+    <dialog id="authDialog" class="modal">
+      <form method="dialog" class="modal-panel" id="authForm">
+        <div class="modal-head">
+          <h2>회원가입/로그인</h2>
+          <button class="icon-button" value="cancel" aria-label="닫기" type="submit">×</button>
+        </div>
+        <label>
+          이메일
+          <input id="emailInput" type="email" required placeholder="member@example.com" />
+        </label>
+        <label>
+          닉네임
+          <input id="nicknameInput" required placeholder="제보자 닉네임" />
+        </label>
+        <button class="primary full" value="default">시작하기</button>
+      </form>
+    </dialog>
+
+    <template id="reportCardTemplate">
+      <article class="report-card">
+        <a class="thumb-wrap" href="#">
+          <img class="thumb" alt="" />
+          <span class="status-pill"></span>
+        </a>
+        <div class="report-body">
+          <div class="meta-row">
+            <span class="category"></span>
+            <span class="date"></span>
+          </div>
+          <h3><a class="title" href="#"></a></h3>
+          <p class="summary"></p>
+          <dl class="identity-grid">
+            <div><dt>이름</dt><dd class="name"></dd></div>
+            <div><dt>연락처</dt><dd class="phone"></dd></div>
+            <div><dt>지역</dt><dd class="region"></dd></div>
+          </dl>
+          <div class="card-actions">
+            <button class="small reaction" type="button"></button>
+            <a class="small link detail" href="#">자세히</a>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
